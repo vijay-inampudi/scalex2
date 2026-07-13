@@ -1,0 +1,5 @@
+{
+  "methods": ["GET"],
+  "path": "/bot/fp-collect.js",
+  "access": "public"
+}

@@ -1,0 +1,5 @@
+{
+  "methods": ["POST"],
+  "path": "/bot/fp-submit",
+  "access": "public"
+}
