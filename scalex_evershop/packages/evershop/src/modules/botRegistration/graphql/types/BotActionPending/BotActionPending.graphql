@@ -1,0 +1,34 @@
+"""
+A single bot action awaiting shopper confirmation and/or admin review
+"""
+type BotActionPending {
+  botActionPendingId: Int!
+  uuid: String!
+  botRegistration: BotRegistration
+  actionCode: String!
+  routeId: String!
+  cartValue: Float
+  requiresUserConfirm: Boolean!
+  requiresAdminReview: Boolean!
+  userConfirmStatus: String!
+  adminReviewStatus: String!
+  adminReviewNote: String
+  expiresAt: DateTime
+  createdAt: DateTime
+  respondApi: String!
+  reviewApi: String!
+}
+
+"""
+Paginated collection of pending bot actions
+"""
+type BotActionPendingCollection {
+  items: [BotActionPending]!
+  total: Int!
+  currentFilters: [Filter]
+}
+
+extend type Query {
+  botActionPending(uuid: String!): BotActionPending
+  botActionPendings(filters: [FilterInput]): BotActionPendingCollection
+}

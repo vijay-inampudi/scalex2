@@ -1,0 +1,5 @@
+{
+  "methods": ["GET"],
+  "path": "/bot-policies/:uuid/edit",
+  "name": "Edit Bot Policy"
+}

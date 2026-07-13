@@ -1,0 +1,26 @@
+"""
+A reusable, admin-managed authorization tier that a bot registration is
+assigned to — bundles a fixed set of allowed actions plus rate/cart-value
+limits. See botRegistration authorization design for rationale.
+"""
+type BotPolicy {
+  botPolicyId: Int!
+  uuid: String!
+  name: String!
+  description: String
+  isSystem: Boolean!
+  maxRequestsPerMinute: Int!
+  maxCartValue: Float
+  adminReviewCartValueThreshold: Float
+  allowedCategoryIds: [Int]!
+  actions: [BotAction]!
+  createdAt: DateTime
+  updatedAt: DateTime
+  editUrl: String!
+  updateApi: String!
+}
+
+extend type Query {
+  botPolicy(uuid: String!): BotPolicy
+  botPolicies: [BotPolicy]!
+}

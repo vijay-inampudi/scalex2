@@ -1,0 +1,5 @@
+{
+  "methods": ["PATCH"],
+  "path": "/bot-action-pending/:uuid/respond",
+  "access": "public"
+}

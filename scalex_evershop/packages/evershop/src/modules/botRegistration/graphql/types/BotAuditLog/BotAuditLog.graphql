@@ -1,0 +1,25 @@
+"""
+A single logged authorization decision for a bot request
+"""
+type BotAuditLog {
+  botAuditLogId: Int!
+  botRegistration: BotRegistration
+  actionCode: String
+  routeId: String!
+  decision: String!
+  reason: String!
+  createdAt: DateTime
+}
+
+"""
+Paginated collection of audit log entries
+"""
+type BotAuditLogCollection {
+  items: [BotAuditLog]!
+  total: Int!
+  currentFilters: [Filter]
+}
+
+extend type Query {
+  botAuditLogs(filters: [FilterInput]): BotAuditLogCollection
+}

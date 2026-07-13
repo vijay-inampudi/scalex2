@@ -1,0 +1,13 @@
+"""
+A single fixed, structured bot action from the taxonomy (e.g. cart.add_item)
+"""
+type BotAction {
+  actionCode: String!
+  category: String!
+  label: String!
+  riskLevel: String!
+}
+
+extend type Query {
+  botActionCatalog: [BotAction]!
+}

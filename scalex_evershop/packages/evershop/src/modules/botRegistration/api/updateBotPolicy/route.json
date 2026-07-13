@@ -1,0 +1,5 @@
+{
+  "methods": ["PATCH"],
+  "path": "/bot-policies/:uuid",
+  "access": "private"
+}
